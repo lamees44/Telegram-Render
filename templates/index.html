@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b28">
+  <title>البهاء للإلكترونيات | Al Bahaa Electronics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="البهاء للإلكترونيات">
+        <span class="brand-icon" aria-hidden="true">ب</span>
+        <span><strong>البهاء للإلكترونيات</strong><small>AL BAHAA ELECTRONICS</small></span>
+      </a>
+      <nav aria-label="القائمة الرئيسية">
+        <a href="#products">المنتجات</a>
+        <a href="#support">خدمة العملاء</a>
+      </nav>
+      {% if telegram_url %}
+      <a href="{{ telegram_url }}" class="telegram nav-telegram" target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">↗</span> Telegram
+      </a>
+      {% else %}
+      <button class="telegram nav-telegram" data-telegram-not-ready type="button">Telegram <span aria-hidden="true">↗</span></button>
+      {% endif %}
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> تقنية لحياتك اليومية</p>
+          <h1>كل ما تحتاجه<br>من <em>إلكترونيات.</em></h1>
+          <p class="intro">تسوّق إكسسواراتك المفضلة واستفسر عن المنتجات والطلبات مباشرة من مساعدنا الذكي. نحن هنا لمساعدتك.</p>
+          <div class="hero-actions">
+            <a class="primary" href="#products">تصفح المنتجات <span aria-hidden="true">←</span></a>
+            <button class="secondary" type="button" data-open-chat>تحدث مع المساعد <span aria-hidden="true">◌</span></button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="support-symbol" aria-hidden="true">✳</div>
+          <div class="hero-card-content">
+            <span class="status-dot"></span> مساعد خدمة العملاء
+            <h2>اسألنا،<br>وسنساعدك.</h2>
+            <p>استعلام عن الطلبات، الشكاوى، ومواعيد الدوام من مكان واحد.</p>
+            <button class="hero-chat" type="button" data-open-chat>ابدأ المحادثة <span aria-hidden="true">←</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="container products" id="products">
+      <div class="section-header">
+        <div><p class="eyebrow">اختياراتنا</p><h2>أحدث المنتجات</h2></div>
+        <span class="muted">4 منتجات · كتالوج تجريبي</span>
+      </div>
+      <div class="products-grid">
+        {% for product in products %}
+        <article class="product-card">
+          <div class="product-art {{ product.color }}"><span aria-hidden="true">{{ product.icon }}</span></div>
+          <div class="product-content">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.detail }}</p>
+            <div class="product-bottom">
+              <strong><bdi>₪{{ product.price }}</bdi></strong>
+              <button type="button" class="inquire" data-message="كم سعر {{ product.name }}؟">استفسار <span aria-hidden="true">←</span></button>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="container support" id="support">
+      <div class="section-header"><div><p class="eyebrow">يسعدنا خدمتك</p><h2>كيف يمكننا مساعدتك؟</h2></div></div>
+      <div class="services">
+        <button type="button" class="service" data-message="حالة الطلب"><span class="service-icon">▣</span><span><strong>تتبع طلبك</strong><small>استعلم باستخدام رقم الطلب</small></span><span class="arrow">←</span></button>
+        <button type="button" class="service" data-message="شكوى"><span class="service-icon">✎</span><span><strong>تقديم شكوى</strong><small>أخبرنا بالمشكلة التي تواجهك</small></span><span class="arrow">←</span></button>
+        <button type="button" class="service" data-message="أوقات الدوام"><span class="service-icon">◷</span><span><strong>أوقات الدوام</strong><small>اعرف ساعات عمل المتجر</small></span><span class="arrow">←</span></button>
+      </div>
+      <div class="telegram-panel">
+        <div class="telegram-symbol" aria-hidden="true">➤</div>
+        <div><h3>خدمة العملاء على تليجرام</h3><p>تواصل مع البوت مباشرة من تطبيق Telegram.</p></div>
+        {% if telegram_url %}
+          <a href="{{ telegram_url }}" class="telegram" target="_blank" rel="noopener noreferrer">افتح البوت <span aria-hidden="true">↗</span></a>
+        {% else %}
+          <button type="button" class="telegram" data-telegram-not-ready>افتح البوت <span aria-hidden="true">↗</span></button>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><strong>البهاء للإلكترونيات</strong><span>Telegram-Render · Assignment #13 · متجر تعليمي تجريبي</span></div></footer>
+  <button class="chat-launcher" id="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="فتح المساعد"><span aria-hidden="true">◌</span> <span>المساعد الذكي</span></button>
+  <aside id="chat-panel" class="chat-panel" hidden aria-label="محادثة خدمة العملاء">
+    <header class="chat-header">
+      <span class="chat-avatar" aria-hidden="true">ب</span>
+      <div><strong>مساعد البهاء</strong><small><span class="status-dot"></span> خدمة العملاء</small></div>
+      <button type="button" id="close-chat" aria-label="إغلاق المحادثة">×</button>
+    </header>
+    <div class="messages" id="messages" role="log" aria-live="polite">
+      <div class="bubble bot">أهلاً بك في البهاء للإلكترونيات! 👋<br>كيف يمكنني مساعدتك؟</div>
+    </div>
+    <div class="quick-actions" aria-label="أسئلة سريعة">
+      <button type="button" data-message="طلب 1001">طلب #1001</button>
+      <button type="button" data-message="أوقات الدوام">الدوام</button>
+      <button type="button" data-message="شكوى">شكوى</button>
+    </div>
+    <form id="chat-form">
+      <input id="message-input" type="text" maxlength="800" placeholder="اكتب رسالتك هنا…" aria-label="رسالتك" autocomplete="off" required>
+      <button id="send-button" type="submit" aria-label="إرسال">➤</button>
+    </form>
+    <div class="chat-note">بيانات تجريبية — لا ترسل معلومات شخصية.</div>
+  </aside>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>
